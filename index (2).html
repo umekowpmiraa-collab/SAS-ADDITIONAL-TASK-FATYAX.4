@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hogwarts Wizarding Portal — Bahasa Inggris Wajib</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b132b;
+    --navy-deep: #060a17;
+    --emerald: #133b2e;
+    --burgundy: #58111a;
+    --crimson: #7a1c24;
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --parchment: #f4ebd0;
+    --parchment-dark: #e6d7b0;
+    --ink: #2b1d0e;
+    --purple: #2d1b4e;
+    --house-accent: #d4af37;
+    --house-bg: #1c2541;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background-color: var(--navy-deep);
+    color: var(--parchment);
+    overflow-x: hidden;
+    line-height: 1.65;
+    font-size: 18px;
+  }
+
+  /* Starry / Candlelight Canvas Background */
+  #magic-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, .cinzel {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.04em;
+  }
+
+  .script {
+    font-family: 'Alex Brush', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+  }
+
+  /* View Management */
+  .view-section {
+    display: none;
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 2rem 1.5rem 5rem;
+    max-width: 1150px;
+    margin: 0 auto;
+    animation: fadeInView 0.7s ease forwards;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  @keyframes fadeInView {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Top Magical Navigation Bar */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(to bottom, rgba(6, 10, 23, 0.96), rgba(11, 19, 43, 0.92));
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: var(--parchment);
+    padding: 0.35rem 0.85rem;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold);
+    color: var(--gold-light);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+  }
+
+  .house-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid var(--gold);
+    background: var(--house-bg);
+    color: var(--gold-light);
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    height: 5px;
+    position: sticky;
+    top: 56px;
+    z-index: 49;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 15%;
+    background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--emerald));
+    transition: width 0.5s ease;
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  /* Acceptance Letter Overlay / Intro */
+  #letter-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(circle at center, rgba(16, 24, 48, 0.95), #03060f 95%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #letter-modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .envelope-box {
+    background: linear-gradient(135deg, #f6eed6 0%, #e4d3a7 100%);
+    color: var(--ink);
+    max-width: 620px;
+    width: 100%;
+    padding: 2.5rem 2rem;
+    border-radius: 6px;
+    border: 3px double #8a6d2f;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.85), 0 0 35px rgba(212, 175, 55, 0.35);
+    text-align: center;
+    position: relative;
+  }
+
+  .wax-seal {
+    width: 72px;
+    height: 72px;
+    margin: -58px auto 1rem;
+    background: radial-gradient(circle at 35% 35%, #9e1b24, #52090e);
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 1.7rem;
+    color: #f3e5ab;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+  }
+
+  /* Buttons */
+  .magic-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #58111a 0%, #7a1c24 50%, #420c13 100%);
+    color: var(--gold-light);
+    border: 1.5px solid var(--gold);
+    padding: 0.85rem 1.8rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+
+  .magic-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.65);
+    background: linear-gradient(135deg, #7a1c24 0%, #99242e 100%);
+  }
+
+  .magic-btn.secondary {
+    background: linear-gradient(135deg, #133b2e 0%, #1d5442 100%);
+  }
+
+  .magic-btn.gold-outline {
+    background: rgba(11, 19, 43, 0.8);
+    color: var(--gold);
+  }
+
+  /* Parchment Card Styling */
+  .parchment-card {
+    background: linear-gradient(160deg, #f7efd8 0%, #eadab3 100%);
+    color: var(--ink);
+    border: 2px solid #9e7b2f;
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 0 40px rgba(168, 134, 68, 0.22);
+    position: relative;
+  }
+
+  .parchment-card::before {
+    content: "✦";
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    color: #9e7b2f;
+    font-size: 1rem;
+  }
+  .parchment-card::after {
+    content: "✦";
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    color: #9e7b2f;
+    font-size: 1rem;
+  }
+
+  .parchment-card h2, .parchment-card h3 {
+    color: #4a151b;
+    border-bottom: 1px solid rgba(138, 109, 47, 0.4);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Dark Spellbook Card */
+  .spellbook-card {
+    background: linear-gradient(145deg, rgba(16, 25, 52, 0.95), rgba(28, 18, 46, 0.95));
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.75);
+  }
+
+  /* Hero Section */
+  .hero-banner {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: radial-gradient(ellipse at top, rgba(88, 17, 26, 0.45), rgba(11, 19, 43, 0.85));
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 0 45px rgba(212, 175, 55, 0.2);
+    margin-top: 1rem;
+  }
+
+  .crest-svg {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 1rem;
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.5));
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin: 1.75rem 0;
+    text-align: left;
+  }
+
+  .meta-box {
+    background: rgba(6, 10, 23, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+  }
+
+  .meta-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+  }
+
+  /* Sorting Hat Ceremony */
+  .sorting-stage {
+    text-align: center;
+    max-width: 850px;
+    margin: 1rem auto;
+  }
+
+  .hat-illustration {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1rem;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.45));
+  }
+
+  .hat-illustration:hover {
+    transform: scale(1.06) rotate(-2deg);
+  }
+
+  .hat-wobble {
+    animation: hatTalk 0.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes hatTalk {
+    0% { transform: rotate(-5deg) scale(1.03); }
+    100% { transform: rotate(5deg) scale(1.07); }
+  }
+
+  .hat-speech {
+    background: rgba(244, 235, 208, 0.95);
+    color: var(--ink);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 1.25rem 1.75rem;
+    max-width: 650px;
+    margin: 1rem auto 2rem;
+    font-style: italic;
+    font-size: 1.15rem;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  }
+
+  .houses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .house-card {
+    border-radius: 8px;
+    padding: 1.5rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .house-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.7), 0 0 20px rgba(212, 175, 55, 0.45);
+  }
+
+  .house-gryffindor { background: linear-gradient(145deg, #58111a, #2c070b); border-color: #d4af37; }
+  .house-slytherin  { background: linear-gradient(145deg, #133b2e, #081c15); border-color: #b8c4c2; }
+  .house-ravenclaw  { background: linear-gradient(145deg, #12264f, #081126); border-color: #cd7f32; }
+  .house-hufflepuff { background: linear-gradient(145deg, #6e5311, #291e05); border-color: #f3e5ab; }
+
+  /* Unit Selection Directory */
+  .units-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .unit-portal-card {
+    background: linear-gradient(155deg, #f5ecd2 0%, #e3d1a4 100%);
+    color: var(--ink);
+    border: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 2.2rem 1.8rem;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .unit-portal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.85), 0 0 25px rgba(212, 175, 55, 0.45);
+  }
+
+  /* Sub-tabs inside Unit (Spellbook Pages) */
+  .spellbook-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .tab-pill {
+    background: rgba(11, 19, 43, 0.85);
+    color: var(--parchment);
+    border: 1.5px solid rgba(212, 175, 55, 0.5);
+    padding: 0.65rem 1.25rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .tab-pill:hover, .tab-pill.active {
+    background: var(--gold);
+    color: var(--navy-deep);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+  }
+
+  .unit-subpage {
+    display: none;
+    animation: fadeInView 0.5s ease forwards;
+  }
+  .unit-subpage.active {
+    display: block;
+  }
+
+  /* Grammar Formula Boxes */
+  .grammar-block {
+    background: rgba(255, 250, 238, 0.72);
+    border-left: 4px solid #7a1c24;
+    border-radius: 6px;
+    padding: 1.35rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .formula-box {
+    background: #161f38;
+    color: #f3e5ab;
+    padding: 0.9rem 1.1rem;
+    border-radius: 6px;
+    border: 1px solid #d4af37;
+    font-family: 'Cormorant Garamond', serif;
+    margin: 0.75rem 0;
+  }
+
+  .formula-box code {
+    font-family: monospace;
+    color: #ffd166;
+    font-size: 0.95rem;
+  }
+
+  .example-list {
+    margin-left: 1.3rem;
+    margin-top: 0.5rem;
+  }
+  .example-list li {
+    margin-bottom: 0.35rem;
+  }
+
+  .tag-pill {
+    display: inline-block;
+    background: #58111a;
+    color: #f3e5ab;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin: 0.2rem 0.25rem 0.2rem 0;
+  }
+
+  /* Vocabulary Flip Cards */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.2rem;
+  }
+
+  .flip-card {
+    background-color: transparent;
+    height: 220px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  }
+
+  .flip-card-front {
+    background: linear-gradient(145deg, #16213e, #25163b);
+    border: 2px solid var(--gold);
+    color: var(--gold-light);
+  }
+
+  .flip-card-front .word-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .flip-card-front .tap-hint {
+    font-size: 0.85rem;
+    color: rgba(243, 229, 171, 0.75);
+    font-style: italic;
+  }
+
+  .flip-card-back {
+    background: linear-gradient(145deg, #f7efd8, #e4d2a5);
+    border: 2px solid #7a1c24;
+    color: var(--ink);
+    transform: rotateY(180deg);
+    text-align: left;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  /* Quiz Styling */
+  .quiz-question-card {
+    background: rgba(255, 250, 238, 0.85);
+    border: 1.5px solid #9e7b2f;
+    border-radius: 8px;
+    padding: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fffdf7;
+    border: 1px solid #bba36a;
+    color: var(--ink);
+    padding: 0.65rem 1rem;
+    margin-top: 0.5rem;
+    border-radius: 5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    background: #f0e2be;
+    border-color: #7a1c24;
+  }
+
+  .quiz-option.correct {
+    background: #d4edda;
+    border-color: #1e7e34;
+    color: #155724;
+    font-weight: 700;
+  }
+
+  .quiz-option.wrong {
+    background: #f8d7da;
+    border-color: #bd2130;
+    color: #721c24;
+  }
+
+  .quiz-feedback {
+    margin-top: 0.7rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 5px;
+    font-size: 0.98rem;
+    display: none;
+  }
+
+  .quiz-feedback.show {
+    display: block;
+  }
+
+  /* Slide Page Controls & Back to Unit Directory Footer */
+  .slide-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.35);
+  }
+
+  .unit-return-banner {
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    background: radial-gradient(circle, rgba(88, 17, 26, 0.55), rgba(11, 19, 43, 0.9));
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  /* Back to top floating button */
+  #back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #7a1c24, #3d090e);
+    color: var(--gold-light);
+    border: 2px solid var(--gold);
+    font-size: 1.25rem;
+    cursor: pointer;
+    z-index: 60;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  #back-to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px var(--gold);
+  }
+
+  @media (max-width: 640px) {
+    .hero-banner { padding: 2rem 1rem; }
+    .parchment-card { padding: 1.35rem; }
+    .nav-brand { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="magic-canvas"></canvas>
+
+<!-- HOGWARTS ACCEPTANCE LETTER MODAL -->
+<div id="letter-modal">
+  <div class="envelope-box">
+    <div class="wax-seal">H</div>
+    <p class="cinzel" style="font-size:0.85rem; color:#6b4e16; letter-spacing:0.15em;">HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY</p>
+    <h2 class="cinzel" style="color:#4a151b; margin:0.5rem 0 1rem; font-size:1.65rem;">Official Owl Post Invitation</h2>
+    <p style="font-size:1.15rem; margin-bottom:0.85rem;">
+      Dear Student,
+    </p>
+    <p style="margin-bottom:1.25rem;">
+      We are pleased to inform you that you have been granted access to the <strong>Hogwarts Enchanted English Archive</strong> for <em>Bahasa Inggris Wajib</em>. Inside these castle walls, you shall be sorted into your Hogwarts House and master Unit 1 (<em>Big Decisions</em>) and Unit 2 (<em>A Hard Life</em>).
+    </p>
+    <div style="display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;">
+      <button class="magic-btn" onclick="openAcceptanceLetter()">✦ Unseal Letter &amp; Begin ✦</button>
+      <button class="nav-btn" style="color:#4a151b; border-color:#8a6d2f;" onclick="openAcceptanceLetter()">Skip Intro</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOP NAVIGATION -->
+<header class="top-nav">
+  <div class="nav-brand" onclick="switchView('home-view')">
+    <span>⚡</span>
+    <span>HOGWARTS ENGLISH PORTAL</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" id="nav-home" onclick="switchView('home-view')">Entrance Hall</button>
+    <button class="nav-btn" id="nav-sorting" onclick="switchView('sorting-view')">Sorting Ceremony</button>
+    <button class="nav-btn" id="nav-directory" onclick="switchView('directory-view')">Unit Directory</button>
+    <span class="house-badge" id="active-house-badge">🏰 Unsorted Student</span>
+  </div>
+</header>
+<div class="progress-wrap">
+  <div class="progress-bar" id="progress-bar"></div>
+</div>
+
+<!-- =========================================================
+     VIEW 1: HOME / HERO SECTION
+========================================================= -->
+<section id="home-view" class="view-section active">
+  <div class="hero-banner">
+    <!-- Custom Original SVG Hogwarts-Inspired Crest -->
+    <svg class="crest-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hogwarts Academic Crest">
+      <path d="M60 8L104 24V58C104 86 84 104 60 114C36 104 16 86 16 58V24L60 8Z" fill="#0b132b" stroke="#d4af37" stroke-width="3.5"/>
+      <path d="M60 16L96 30V58C96 81 79 96 60 105C41 96 24 81 24 58V30L60 16Z" stroke="#d4af37" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="60" y1="16" x2="60" y2="105" stroke="#d4af37" stroke-width="1.5"/>
+      <line x1="24" y1="58" x2="96" y2="58" stroke="#d4af37" stroke-width="1.5"/>
+      <path d="M26 31L59 18V57H26V31Z" fill="#58111a" fill-opacity="0.75"/>
+      <path d="M61 18L94 31V57H61V18Z" fill="#133b2e" fill-opacity="0.75"/>
+      <path d="M26 59H59V102C41 94 26 80 26 59Z" fill="#6e5311" fill-opacity="0.75"/>
+      <path d="M61 59H94C94 80 79 94 61 102V59Z" fill="#12264f" fill-opacity="0.75"/>
+      <circle cx="60" cy="58" r="16" fill="#0b132b" stroke="#d4af37" stroke-width="2.5"/>
+      <text x="60" y="65" text-anchor="middle" fill="#f3e5ab" font-family="Cinzel, serif" font-weight="900" font-size="20">H</text>
+    </svg>
+
+    <p class="script">Welcome to the Grand Library of Magic &amp; Language</p>
+    <h1 style="font-size:2.3rem; color:var(--gold-light); margin-bottom:0.5rem;">
+      THE WIZARDING CHRONICLES OF ENGLISH
+    </h1>
+    <p style="max-width:720px; margin:0 auto; font-size:1.15rem; color:#e6dec8;">
+      An interactive Hogwarts spellbook covering <strong>Unit 1: Big Decisions</strong> and <strong>Unit 2: A Hard Life</strong>. Step forward to be sorted into your Hogwarts House before unlocking the chamber of study units.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <span class="meta-label">Subject</span>
+        <strong>Bahasa Inggris Wajib</strong>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Class</span>
+        <strong>XI / Senior Secondary Wizarding Cohort</strong>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Student / Group</span>
+        <strong>Hogwarts House Scholars</strong>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Curriculum Scope</span>
+        <strong>Unit 1 (Big Decisions) &amp; Unit 2 (A Hard Life)</strong>
+      </div>
+    </div>
+
+    <div style="margin-top:1.75rem;">
+      <button class="magic-btn" onclick="switchView('sorting-view')">
+        <span>🪄 Enter Hogwarts &amp; Meet the Sorting Hat</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VIEW 2: SORTING HAT CEREMONY (AFTER INTRO / HERO)
+========================================================= -->
+<section id="sorting-view" class="view-section">
+  <div class="sorting-stage">
+    <p class="script">The Great Hall Ceremony</p>
+    <h1 style="color:var(--gold-light); font-size:2rem; margin-bottom:0.5rem;">THE SORTING HAT CEREMONY</h1>
+    <p style="margin-bottom:1.2rem; color:#dfd6be;">
+      Before entering the Unit Directory, place the enchanted Sorting Hat upon your head—or choose the Hogwarts House where your spirit belongs!
+    </p>
+
+    <!-- Original SVG Sorting Hat -->
+    <svg id="sorting-hat-svg" class="hat-illustration" viewBox="0 0 160 150" fill="none" xmlns="http://www.w3.org/2000/svg" onclick="randomSortHat()" title="Click the Sorting Hat to be sorted automatically!">
+      <ellipse cx="80" cy="128" rx="70" ry="14" fill="#2c1d11" stroke="#d4af37" stroke-width="2"/>
+      <path d="M32 125C36 92 48 64 62 38C70 23 88 12 104 16C94 28 91 42 98 55C108 73 120 96 128 125H32Z" fill="#3d2817" stroke="#d4af37" stroke-width="2"/>
+      <path d="M56 76C68 82 88 82 102 74" stroke="#1c1108" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M52 96C68 106 92 106 108 95" stroke="#1c1108" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="67" cy="70" r="3" fill="#d4af37"/>
+      <circle cx="91" cy="70" r="3" fill="#d4af37"/>
+    </svg>
+
+    <div class="hat-speech" id="hat-dialogue">
+      "Hmm... difficult. Very difficult. Plenty of courage, I see. Not a bad mind either. Click me to let me decide your destiny, or select your house crest below to enter the Unit Directory!"
+    </div>
+
+    <div style="margin-bottom:1.5rem;">
+      <button class="magic-btn" onclick="randomSortHat()">🎩 Let the Sorting Hat Choose For Me</button>
+    </div>
+
+    <div class="houses-grid">
+      <div class="house-card house-gryffindor" onclick="selectHouse('Gryffindor')">
+        <h3 style="color:#ffd166; font-size:1.35rem;">🦁 Gryffindor</h3>
+        <p style="font-size:0.95rem; margin:0.6rem 0;"><em>"Where dwell the brave at heart."</em></p>
+        <p style="font-size:0.85rem; color:#f3e5ab;">Burgundy &amp; Gold • Courage &amp; Determination</p>
+        <button class="nav-btn" style="margin-top:0.8rem;">Join Gryffindor →</button>
+      </div>
+
+      <div class="house-card house-slytherin" onclick="selectHouse('Slytherin')">
+        <h3 style="color:#a8e6cf; font-size:1.35rem;">🐍 Slytherin</h3>
+        <p style="font-size:0.95rem; margin:0.6rem 0;"><em>"Those cunning folk use any means."</em></p>
+        <p style="font-size:0.85rem; color:#d8f3dc;">Emerald &amp; Silver • Ambition &amp; Resourcefulness</p>
+        <button class="nav-btn" style="margin-top:0.8rem;">Join Slytherin →</button>
+      </div>
+
+      <div class="house-card house-ravenclaw" onclick="selectHouse('Ravenclaw')">
+        <h3 style="color:#90e0ef; font-size:1.35rem;">🦅 Ravenclaw</h3>
+        <p style="font-size:0.95rem; margin:0.6rem 0;"><em>"Wit beyond measure is man's greatest treasure."</em></p>
+        <p style="font-size:0.85rem; color:#caf0f8;">Midnight Blue &amp; Bronze • Wisdom &amp; Learning</p>
+        <button class="nav-btn" style="margin-top:0.8rem;">Join Ravenclaw →</button>
+      </div>
+
+      <div class="house-card house-hufflepuff" onclick="selectHouse('Hufflepuff')">
+        <h3 style="color:#ffe169; font-size:1.35rem;">🦡 Hufflepuff</h3>
+        <p style="font-size:0.95rem; margin:0.6rem 0;"><em>"Patient, true, and unafraid of toil."</em></p>
+        <p style="font-size:0.85rem; color:#fff3b0;">Canary Gold &amp; Charcoal • Loyalty &amp; Hard Work</p>
+        <button class="nav-btn" style="margin-top:0.8rem;">Join Hufflepuff →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VIEW 3: UNIT DIRECTORY (DAFTAT UNIT)
+========================================================= -->
+<section id="directory-view" class="view-section">
+  <div style="text-align:center;">
+    <p class="script">The Restricted Section &amp; Grand Library</p>
+    <h1 style="color:var(--gold-light); font-size:2.1rem;">HOGWARTS UNIT DIRECTORY</h1>
+    <p id="directory-house-greeting" style="max-width:700px; margin:0.5rem auto 1rem; color:#e6dec8;">
+      Welcome, Scholar! Choose a magical tome below to study its lessons, flip enchanted vocabulary cards, and pass its Wizarding Knowledge Test.
+    </p>
+  </div>
+
+  <div class="units-directory">
+    <!-- UNIT 1 PORTAL CARD -->
+    <div class="unit-portal-card">
+      <div>
+        <span class="tag-pill">TOME I • PAGE 12</span>
+        <h2 class="cinzel" style="color:#4a151b; font-size:1.75rem; margin:0.75rem 0;">Unit 1: Big Decisions</h2>
+        <p style="margin-bottom:1rem;">
+          Explore life choices, future ambitions, resolving everyday frustrations, and mastering <strong>Present Tenses (Review)</strong> and <strong>Future Tenses (Review)</strong>.
+        </p>
+        <div style="text-align:left; background:rgba(138,109,47,0.12); padding:0.9rem; border-radius:6px; font-size:0.95rem; margin-bottom:1.25rem;">
+          <strong>Included Scrolls:</strong>
+          <ul style="margin-left:1.2rem; margin-top:0.3rem;">
+            <li>Topic, Reading &amp; Communicative Focus</li>
+            <li>Grammar Spellbook: Present &amp; Future Tenses</li>
+            <li>12 Enchanted Vocabulary Flip Cards</li>
+            <li>Wizarding Knowledge Test (5 Questions)</li>
+          </ul>
+        </div>
+      </div>
+      <button class="magic-btn" onclick="openUnit('unit1-view')">📖 Open Unit 1 Spellbook</button>
+    </div>
+
+    <!-- UNIT 2 PORTAL CARD -->
+    <div class="unit-portal-card">
+      <div>
+        <span class="tag-pill" style="background:#133b2e;">TOME II • PAGE 20</span>
+        <h2 class="cinzel" style="color:#133b2e; font-size:1.75rem; margin:0.75rem 0;">Unit 2: A Hard Life</h2>
+        <p style="margin-bottom:1rem;">
+          Journey into historical struggles, overcoming adversity, storytelling across eras, and mastering <strong>Narrative Tenses (Review)</strong> alongside <strong>would</strong> and <strong>used to</strong>.
+        </p>
+        <div style="text-align:left; background:rgba(19,59,46,0.1); padding:0.9rem; border-radius:6px; font-size:0.95rem; margin-bottom:1.25rem;">
+          <strong>Included Scrolls:</strong>
+          <ul style="margin-left:1.2rem; margin-top:0.3rem;">
+            <li>Topic, Reading &amp; Communicative Focus</li>
+            <li>Grammar Spellbook: Narrative Tenses, would &amp; used to</li>
+            <li>12 Enchanted Vocabulary Flip Cards</li>
+            <li>Wizarding Knowledge Test (5 Questions)</li>
+          </ul>
+        </div>
+      </div>
+      <button class="magic-btn secondary" onclick="openUnit('unit2-view')">📜 Open Unit 2 Spellbook</button>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:2rem;">
+    <button class="nav-btn" onclick="switchView('sorting-view')">🎩 Re-visit the Sorting Hat</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     VIEW 4: UNIT 1 — BIG DECISIONS
+========================================================= -->
+<section id="unit1-view" class="view-section">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+    <div>
+      <span class="tag-pill">UNIT 1 • PAGE 12</span>
+      <h1 style="color:var(--gold-light); font-size:2rem;">Unit 1: Big Decisions</h1>
+    </div>
+    <button class="nav-btn" onclick="switchView('directory-view')">← Back to Unit Directory</button>
+  </div>
+
+  <!-- Spellbook Presentation Tabs -->
+  <div class="spellbook-tabs">
+    <button class="tab-pill active" data-unit="u1" data-target="u1-overview" onclick="switchSubTab('u1', 'u1-overview')">1. Topic &amp; Theme Overview</button>
+    <button class="tab-pill" data-unit="u1" data-target="u1-grammar" onclick="switchSubTab('u1', 'u1-grammar')">2. Grammar Spellbook</button>
+    <button class="tab-pill" data-unit="u1" data-target="u1-vocab" onclick="switchSubTab('u1', 'u1-vocab')">3. Enchanted Vocabulary</button>
+    <button class="tab-pill" data-unit="u1" data-target="u1-quiz" onclick="switchSubTab('u1', 'u1-quiz')">4. Wizarding Knowledge Test</button>
+  </div>
+
+  <!-- U1 SUBPAGE 1: OVERVIEW -->
+  <div id="u1-overview" class="unit-subpage active">
+    <div class="parchment-card">
+      <h2>1. Topic &amp; Theme Overview: Big Decisions</h2>
+      <p style="margin-bottom:1rem;">
+        <strong>Main Theme:</strong> <em>Big Decisions</em> explores pivotal turning points in life—choosing career paths, setting personal resolutions, weighing risks versus rewards, and navigating moments where a single choice shapes one's future destiny. Just like a young wizard standing before the Sorting Hat or choosing N.E.W.T. subjects at Hogwarts, every decision carries meaningful consequences.
+      </p>
+
+      <div class="grammar-block">
+        <h3 style="border:none; margin-bottom:0.4rem;">📖 Reading Focus</h3>
+        <ul class="example-list">
+          <li>Analyzing personal narratives, advice columns, and articles about life-changing choices and future goals.</li>
+          <li>Identifying main ideas, supporting arguments, and consequences of decisions in authentic texts.</li>
+          <li>Inferring a writer's attitude toward change, ambition, and uncertainty.</li>
+        </ul>
+      </div>
+
+      <div class="grammar-block" style="border-left-color:#133b2e;">
+        <h3 style="border:none; margin-bottom:0.4rem;">🗣️ Functions &amp; Communicative Focus</h3>
+        <ul class="example-list">
+          <li><strong>Talking about the future:</strong> Expressing intentions, predictions, schedules, and spontaneous decisions clearly.</li>
+          <li><strong>Complaining:</strong> Expressing dissatisfaction politely or emphatically when plans go wrong.</li>
+          <li><strong>Developing Speaking — Talking about worrying:</strong> Sharing anxieties about upcoming exams, transitions, or major life choices and offering reassurance.</li>
+          <li><strong>Role play — Complaining to a relative:</strong> Practicing realistic family dialogue involving constructive complaints and compromises.</li>
+          <li><strong>Vocabulary Focus:</strong> Making changes, life plans, and <em>WordWise</em> expressions with <em>up</em>.</li>
+        </ul>
+      </div>
+
+      <div class="slide-nav-bar">
+        <span style="font-style:italic; color:#5c4520;">Spellbook Page 1 of 4</span>
+        <button class="magic-btn" onclick="switchSubTab('u1', 'u1-grammar')">Next Page: Grammar Focus →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- U1 SUBPAGE 2: GRAMMAR -->
+  <div id="u1-grammar" class="unit-subpage">
+    <div class="parchment-card">
+      <h2>2. Hogwarts Grammar Spellbook — Unit 1</h2>
+
+      <!-- GRAMMAR POINT 1A: PRESENT TENSES (REVIEW) -->
+      <div class="grammar-block">
+        <h3>A. Present Tenses (Review)</h3>
+        <p style="margin-bottom:0.75rem;">
+          In Unit 1, we review the four present tenses to describe habits, current actions in progress, life experiences, and ongoing durations leading up to now: <strong>Present Simple</strong>, <strong>Present Continuous</strong>, <strong>Present Perfect Simple</strong>, and <strong>Present Perfect Continuous</strong>.
+        </p>
+
+        <div class="formula-box">
+          <p><strong>1. Present Simple</strong> (Habits, routines, permanent truths &amp; timetables)</p>
+          <p><code>(+) Subject + V1 (s/es) + Object</code></p>
+          <p><code>(-) Subject + do/does + not + V1 + Object</code></p>
+          <p><code>(?) Do/Does + Subject + V1 + Object?</code></p>
+        </div>
+
+        <div class="formula-box">
+          <p><strong>2. Present Continuous</strong> (Actions happening right now, temporary situations &amp; annoying habits with <em>always</em>)</p>
+          <p><code>(+) Subject + am/is/are + V-ing + Object</code></p>
+          <p><code>(-) Subject + am/is/are + not + V-ing + Object</code></p>
+          <p><code>(?) Am/Is/Are + Subject + V-ing + Object?</code></p>
+        </div>
+
+        <div class="formula-box">
+          <p><strong>3. Present Perfect Simple &amp; Continuous</strong> (Past actions connected to the present &amp; ongoing durations)</p>
+          <p><code>(+) Subject + have/has + V3 (Past Participle) / been + V-ing</code></p>
+          <p><code>(-) Subject + have/has + not + V3 / been + V-ing</code></p>
+          <p><code>(?) Have/Has + Subject + V3 / been + V-ing?</code></p>
+        </div>
+
+        <p style="margin-top:0.6rem;"><strong>Time Markers:</strong>
+          <span class="tag-pill">always / usually / often</span>
+          <span class="tag-pill">now / at the moment</span>
+          <span class="tag-pill">already / yet / just</span>
+          <span class="tag-pill">since / for / recently</span>
+        </p>
+
+        <p style="margin-top:0.75rem;"><strong>Usage Rules &amp; Original Examples:</strong></p>
+        <ul class="example-list">
+          <li><strong>Affirmative (Present Simple):</strong> Every September, Hogwarts students <em>board</em> the express train at Platform Nine and Three-Quarters.</li>
+          <li><strong>Negative (Present Continuous):</strong> She <em>is not taking</em> Divination this term because she wants to focus on Ancient Runes.</li>
+          <li><strong>Interrogative (Present Perfect):</strong> <em>Have</em> you <em>decided</em> which career path you want to pursue after graduation yet?</li>
+          <li><strong>Complaining with Present Continuous + always:</strong> My roommate <em>is always leaving</em> his wet potion cauldrons in the middle of the common room!</li>
+        </ul>
+      </div>
+
+      <!-- GRAMMAR POINT 1B: FUTURE TENSES (REVIEW) -->
+      <div class="grammar-block" style="border-left-color:#133b2e;">
+        <h3>B. Future Tenses (Review)</h3>
+        <p style="margin-bottom:0.75rem;">
+          English uses several distinct forms to express the future depending on whether a decision is spontaneous, planned, scheduled, or already in progress at a future moment: <strong>will</strong>, <strong>be going to</strong>, <strong>Present Continuous (for arrangements)</strong>, <strong>Present Simple (for timetables)</strong>, <strong>Future Continuous</strong>, and <strong>Future Perfect</strong>.
+        </p>
+
+        <div class="formula-box">
+          <p><strong>1. Will</strong> (Spontaneous decisions, promises, offers &amp; opinions/predictions)</p>
+          <p><code>(+) Subject + will + V1</code> | <code>(-) Subject + won't + V1</code> | <code>(?) Will + Subject + V1?</code></p>
+          <p style="margin-top:0.4rem;"><strong>2. Be Going To</strong> (Prior intentions/plans &amp; predictions based on visible evidence)</p>
+          <p><code>(+) Subject + am/is/are + going to + V1</code> | <code>(-) Subject + am/is/are + not + going to + V1</code> | <code>(?) Am/Is/Are + Subject + going to + V1?</code></p>
+          <p style="margin-top:0.4rem;"><strong>3. Future Continuous &amp; Future Perfect</strong> (Actions in progress vs. completed by a future time)</p>
+          <p><code>Future Cont.: Subject + will + be + V-ing</code> | <code>Future Perf.: Subject + will + have + V3</code></p>
+        </div>
+
+        <p style="margin-top:0.6rem;"><strong>Time Markers:</strong>
+          <span class="tag-pill">tomorrow / next week</span>
+          <span class="tag-pill">in two years' time</span>
+          <span class="tag-pill">by Friday / by 2030</span>
+          <span class="tag-pill">this time tomorrow</span>
+        </p>
+
+        <p style="margin-top:0.75rem;"><strong>Usage Rules &amp; Original Examples:</strong></p>
+        <ul class="example-list">
+          <li><strong>Affirmative (be going to — intention):</strong> I <em>am going to study</em> harder this semester so I can pass my final examinations.</li>
+          <li><strong>Negative (will — spontaneous refusal/prediction):</strong> Don't worry, the Headmaster <em>won't cancel</em> the tournament despite the storm.</li>
+          <li><strong>Interrogative (Future Continuous):</strong> <em>Will</em> you <em>be practicing</em> your speech at 8 PM tonight?</li>
+          <li><strong>Future Perfect (completed before a deadline):</strong> By next June, we <em>will have completed</em> all of our major high school projects.</li>
+        </ul>
+      </div>
+
+      <div class="slide-nav-bar">
+        <button class="nav-btn" style="color:#4a151b; border-color:#8a6d2f;" onclick="switchSubTab('u1', 'u1-overview')">← Previous: Overview</button>
+        <span style="font-style:italic; color:#5c4520;">Spellbook Page 2 of 4</span>
+        <button class="magic-btn" onclick="switchSubTab('u1', 'u1-vocab')">Next Page: Vocabulary →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- U1 SUBPAGE 3: VOCABULARY -->
+  <div id="u1-vocab" class="unit-subpage">
+    <div class="parchment-card">
+      <h2>3. Enchanted Vocabulary Cards — Unit 1 (Big Decisions)</h2>
+      <p>Click any enchanted card below to flip it and reveal its Indonesian meaning and context sentence.</p>
+      <div class="vocab-grid" id="u1-vocab-grid"></div>
+
+      <div class="slide-nav-bar">
+        <button class="nav-btn" style="color:#4a151b; border-color:#8a6d2f;" onclick="switchSubTab('u1', 'u1-grammar')">← Previous: Grammar</button>
+        <span style="font-style:italic; color:#5c4520;">Spellbook Page 3 of 4</span>
+        <button class="magic-btn" onclick="switchSubTab('u1', 'u1-quiz')">Next Page: Unit 1 Quiz →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- U1 SUBPAGE 4: QUIZ -->
+  <div id="u1-quiz" class="unit-subpage">
+    <div class="parchment-card">
+      <h2>4. Wizarding Knowledge Test — Unit 1 Examination</h2>
+      <p style="margin-bottom:1.2rem;">Answer all 5 questions on <em>Unit 1: Big Decisions</em> to earn your house points!</p>
+      <div id="u1-quiz-container"></div>
+
+      <div id="u1-score-box" style="display:none; background:#161f38; color:#f3e5ab; padding:1.25rem; border-radius:8px; border:2px solid #d4af37; text-align:center; margin-top:1rem;">
+        <h3 style="color:#ffd166; border:none;">Unit 1 Examination Complete!</h3>
+        <p id="u1-score-text" style="font-size:1.2rem; margin:0.5rem 0;"></p>
+        <button class="magic-btn" onclick="resetQuiz('u1')">↻ Try Again</button>
+      </div>
+
+      <div class="slide-nav-bar">
+        <button class="nav-btn" style="color:#4a151b; border-color:#8a6d2f;" onclick="switchSubTab('u1', 'u1-vocab')">← Previous: Vocabulary</button>
+        <span style="font-style:italic; color:#5c4520;">Spellbook Page 4 of 4</span>
+        <button class="magic-btn secondary" onclick="switchView('directory-view')">↩ Back to Unit Directory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM RETURN BANNER FOR UNIT 1 -->
+  <div class="unit-return-banner">
+    <p class="script">End of Unit 1 Scroll</p>
+    <p style="margin-bottom:1rem;">Finished studying <strong>Unit 1: Big Decisions</strong>? Return to the Unit Directory to choose another unit.</p>
+    <button class="magic-btn" onclick="switchView('directory-view')">⬅ Kembali ke Daftar Unit (Back to Unit Directory)</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     VIEW 5: UNIT 2 — A HARD LIFE
+========================================================= -->
+<section id="unit2-view" class="view-section">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+    <div>
+      <span class="tag-pill" style="background:#133b2e;">UNIT 2 • PAGE 20</span>
+      <h1 style="color:var(--gold-light); font-size:2rem;">Unit 2: A Hard Life</h1>
+    </div>
+    <button class="nav-btn" onclick="switchView('directory-view')">← Back to Unit Directory</button>
+  </div>
+
+  <!-- Spellbook Presentation Tabs -->
+  <div class="spellbook-tabs">
+    <button class="tab-pill active" data-unit="u2" data-target="u2-overview" onclick="switchSubTab('u2', 'u2-overview')">1. Topic &amp; Theme Overview</button>
+    <button class="tab-pill" data-unit="u2" data-target="u2-grammar" onclick="switchSubTab('u2', 'u2-grammar')">2. Grammar Spellbook</button>
+    <button class="tab-pill" data-unit="u2" data-target="u2-vocab" onclick="switchSubTab('u2', 'u2-vocab')">3. Enchanted Vocabulary</button>
+    <button class="tab-pill" data-unit="u2" data-target="u2-quiz" onclick="switchSubTab('u2', 'u2-quiz')">4. Wizarding Knowledge Test</button>
+  </div>
+
+  <!-- U2 SUBPAGE 1: OVERVIEW -->
+  <div id="u2-overview" class="unit-subpage active">
+    <div class="parchment-card">
+      <h2>1. Topic &amp; Theme Overview: A Hard Life</h2>
+      <p style="margin-bottom:1rem;">
+        <strong>Main Theme:</strong> <em>A Hard Life</em> examines resilience, historical hardships, social struggles, and how people endured difficult living conditions in the past. Through personal accounts and historical stories, students explore how individuals survived adversity and how daily life has transformed over generations.
+      </p>
+
+      <div class="grammar-block">
+        <h3 style="border:none; margin-bottom:0.4rem;">📖 Reading Focus</h3>
+        <ul class="example-list">
+          <li>Reading historical accounts, biographies, and survival narratives about challenging eras and communities.</li>
+          <li>Sequencing past events accurately and distinguishing background context from main plot events.</li>
+          <li>Understanding descriptive language that conveys emotion, endurance, and social conditions.</li>
+        </ul>
+      </div>
+
+      <div class="grammar-block" style="border-left-color:#133b2e;">
+        <h3 style="border:none; margin-bottom:0.4rem;">🗣️ Functions &amp; Communicative Focus</h3>
+        <ul class="example-list">
+          <li><strong>Talking about the past:</strong> Narrating dramatic past events, recounting memories, and contrasting past habits with present reality.</li>
+          <li><strong>Storytelling &amp; Sequencing:</strong> Combining past tenses smoothly so listeners understand what happened first, what was in progress, and what interrupted it.</li>
+          <li><strong>Vocabulary Focus:</strong> Descriptive adjectives for hardship and endurance, plus time linkers and expressions of the past.</li>
+        </ul>
+      </div>
+
+      <div class="slide-nav-bar">
+        <span style="font-style:italic; color:#5c4520;">Spellbook Page 1 of 4</span>
+        <button class="magic-btn" onclick="switchSubTab('u2', 'u2-grammar')">Next Page: Grammar Focus →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- U2 SUBPAGE 2: GRAMMAR -->
+  <div id="u2-grammar" class="unit-subpage">
+    <div class="parchment-card">
+      <h2>2. Hogwarts Grammar Spellbook — Unit 2</h2>
+
+      <!-- GRAMMAR POINT 2A: NARRATIVE TENSES (REVIEW) -->
+      <div class="grammar-block">
+        <h3>A. Narrative Tenses (Review)</h3>
+        <p style="margin-bottom:0.75rem;">
+          Narrative tenses are used together to tell stories and describe past events clearly: <strong>Past Simple</strong> (main completed events), <strong>Past Continuous</strong> (background scenes &amp; interrupted actions), <strong>Past Perfect Simple</strong> (events that happened earlier than another past moment), and <strong>Past Perfect Continuous</strong> (ongoing actions leading up to a past event).
+        </p>
+
+        <div class="formula-box">
+          <p><strong>1. Past Simple</strong> (Completed actions in sequence)</p>
+          <p><code>(+) Subject + V2 (Past Simple)</code> | <code>(-) Subject + did + not + V1</code> | <code>(?) Did + Subject + V1?</code></p>
+          <p style="margin-top:0.4rem;"><strong>2. Past Continuous</strong> (Action in progress at a specific past time / background)</p>
+          <p><code>(+) Subject + was/were + V-ing</code> | <code>(-) Subject + was/were + not + V-ing</code> | <code>(?) Was/Were + Subject + V-ing?</code></p>
+          <p style="margin-top:0.4rem;"><strong>3. Past Perfect Simple &amp; Continuous</strong> ("The past before the past")</p>
+          <p><code>(+) Subject + had + V3 / had + been + V-ing</code> | <code>(-) Subject + had + not + V3</code> | <code>(?) Had + Subject + V3?</code></p>
+        </div>
+
+        <p style="margin-top:0.6rem;"><strong>Time Markers:</strong>
+          <span class="tag-pill">when / while / as</span>
+          <span class="tag-pill">by the time / before / after</span>
+          <span class="tag-pill">suddenly / eventually</span>
+          <span class="tag-pill">yesterday / in 1890</span>
+        </p>
+
+        <p style="margin-top:0.75rem;"><strong>Usage Rules &amp; Original Examples:</strong></p>
+        <ul class="example-list">
+          <li><strong>Affirmative (Past Simple + Past Continuous):</strong> While the villagers <em>were sleeping</em>, a fierce blizzard <em>swept</em> across the valley.</li>
+          <li><strong>Negative (Past Perfect Simple):</strong> By the time the rescue owl arrived, the travelers <em>had not eaten</em> a warm meal for three days.</li>
+          <li><strong>Interrogative (Past Simple):</strong> <em>Did</em> workers in the nineteenth century <em>endure</em> twelve-hour shifts without breaks?</li>
+          <li><strong>Past Perfect Continuous (duration before past moment):</strong> They <em>had been marching</em> through the snow for hours before they finally spotted the castle lanterns.</li>
+        </ul>
+      </div>
+
+      <!-- GRAMMAR POINT 2B: WOULD AND USED TO -->
+      <div class="grammar-block" style="border-left-color:#133b2e;">
+        <h3>B. Past Habits &amp; States: <em>would</em> and <em>used to</em></h3>
+        <p style="margin-bottom:0.75rem;">
+          Both <strong>used to</strong> and <strong>would</strong> describe repeated actions or habits in the past that no longer happen today. However, <strong>only <em>used to</em></strong> can describe past states (with stative verbs like <em>be, have, live, know, believe</em>).
+        </p>
+
+        <div class="formula-box">
+          <p><strong>1. Used to</strong> (Repeated past actions AND past states/situations)</p>
+          <p><code>(+) Subject + used to + V1</code></p>
+          <p><code>(-) Subject + did + not + use to + V1</code></p>
+          <p><code>(?) Did + Subject + use to + V1?</code></p>
+          <p style="margin-top:0.4rem;"><strong>2. Would</strong> (Repeated past actions/routines ONLY — not for past states)</p>
+          <p><code>(+) Subject + would + V1</code> | <code>(-) Subject + wouldn't + V1</code> | <code>(?) Would + Subject + V1?</code></p>
+        </div>
+
+        <p style="margin-top:0.6rem;"><strong>Time Markers:</strong>
+          <span class="tag-pill">in those days</span>
+          <span class="tag-pill">when I was young</span>
+          <span class="tag-pill">centuries ago</span>
+          <span class="tag-pill">every winter</span>
+        </p>
+
+        <p style="margin-top:0.75rem;"><strong>Usage Rules &amp; Original Examples:</strong></p>
+        <ul class="example-list">
+          <li><strong>Affirmative (used to — past state):</strong> The old fortress <em>used to be</em> a sanctuary for weary travelers during harsh winters. (<em>Note: "would be" is incorrect for a permanent past state.</em>)</li>
+          <li><strong>Affirmative (would — nostalgic repeated action):</strong> Every evening by the hearth, my grandfather <em>would tell</em> us tales of how hard life was in his youth.</li>
+          <li><strong>Negative (didn't use to):</strong> Families in remote mountain towns <em>didn't use to have</em> electricity or modern medicine.</li>
+          <li><strong>Interrogative (Did ... use to):</strong> <em>Did</em> children <em>use to walk</em> several miles to school in the freezing rain?</li>
+        </ul>
+      </div>
+
+      <div class="slide-nav-bar">
+        <button class="nav-btn" style="color:#4a151b; border-color:#8a6d2f;" onclick="switchSubTab('u2', 'u2-overview')">← Previous: Overview</button>
+        <span style="font-style:italic; color:#5c4520;">Spellbook Page 2 of 4</span>
+        <button class="magic-btn" onclick="switchSubTab('u2', 'u2-vocab')">Next Page: Vocabulary →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- U2 SUBPAGE 3: VOCABULARY -->
+  <div id="u2-vocab" class="unit-subpage">
+    <div class="parchment-card">
+      <h2>3. Enchanted Vocabulary Cards — Unit 2 (A Hard Life)</h2>
+      <p>Click any enchanted card below to flip it and reveal its Indonesian meaning and context sentence.</p>
+      <div class="vocab-grid" id="u2-vocab-grid"></div>
+
+      <div class="slide-nav-bar">
+        <button class="nav-btn" style="color:#4a151b; border-color:#8a6d2f;" onclick="switchSubTab('u2', 'u2-grammar')">← Previous: Grammar</button>
+        <span style="font-style:italic; color:#5c4520;">Spellbook Page 3 of 4</span>
+        <button class="magic-btn" onclick="switchSubTab('u2', 'u2-quiz')">Next Page: Unit 2 Quiz →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- U2 SUBPAGE 4: QUIZ -->
+  <div id="u2-quiz" class="unit-subpage">
+    <div class="parchment-card">
+      <h2>4. Wizarding Knowledge Test — Unit 2 Examination</h2>
+      <p style="margin-bottom:1.2rem;">Answer all 5 questions on <em>Unit 2: A Hard Life</em> to test your mastery of the past!</p>
+      <div id="u2-quiz-container"></div>
+
+      <div id="u2-score-box" style="display:none; background:#161f38; color:#f3e5ab; padding:1.25rem; border-radius:8px; border:2px solid #d4af37; text-align:center; margin-top:1rem;">
+        <h3 style="color:#ffd166; border:none;">Unit 2 Examination Complete!</h3>
+        <p id="u2-score-text" style="font-size:1.2rem; margin:0.5rem 0;"></p>
+        <button class="magic-btn" onclick="resetQuiz('u2')">↻ Try Again</button>
+      </div>
+
+      <div class="slide-nav-bar">
+        <button class="nav-btn" style="color:#4a151b; border-color:#8a6d2f;" onclick="switchSubTab('u2', 'u2-vocab')">← Previous: Vocabulary</button>
+        <span style="font-style:italic; color:#5c4520;">Spellbook Page 4 of 4</span>
+        <button class="magic-btn secondary" onclick="switchView('directory-view')">↩ Back to Unit Directory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM RETURN BANNER FOR UNIT 2 -->
+  <div class="unit-return-banner">
+    <p class="script">End of Unit 2 Scroll</p>
+    <p style="margin-bottom:1rem;">Finished studying <strong>Unit 2: A Hard Life</strong>? Return to the Unit Directory whenever you are ready.</p>
+    <button class="magic-btn" onclick="switchView('directory-view')">⬅ Kembali ke Daftar Unit (Back to Unit Directory)</button>
+  </div>
+</section>
+
+<!-- Floating Back to Top Button -->
+<button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Ascend to Top">↑</button>
+
+<script>
+  /* =========================================================
+     1. EDUCATIONAL DATA (VOCABULARY & QUIZZES)
+  ========================================================= */
+  const vocabData = {
+    u1: [
+      { word: "Make a resolution", id: "Membuat tekad / keputusan baru", ex: "At the start of the new term, she made a resolution to organize her study schedule." },
+      { word: "Take up (a hobby)", id: "Mulai menekuni (hobi/aktivitas baru)", ex: "He decided to take up broomstick flying to relieve exam stress." },
+      { word: "Give up", id: "Menyerah / berhenti melakukan sesuatu", ex: "Even when the spell seemed impossible, the young wizard refused to give up." },
+      { word: "Break a habit", id: "Menghentikan kebiasaan buruk", ex: "It takes discipline to break the habit of procrastinating before deadlines." },
+      { word: "Form a habit", id: "Membentuk kebiasaan baru", ex: "Reading English articles daily helps you form a habit of lifelong learning." },
+      { word: "Change your ways", id: "Mengubah perilaku / cara hidup", ex: "After failing his first potion test, he promised to change his ways." },
+      { word: "Struggle with", id: "Berjuang / kesulitan menghadapi", ex: "Many students struggle with choosing the right university major." },
+      { word: "Settle down", id: "Menetap / mulai hidup tenang & mapan", ex: "After traveling across Europe, they plan to settle down in a quiet village." },
+      { word: "Make up one's mind", id: "Membuat keputusan pasti", ex: "Have you made up your mind about which electives to join?" },
+      { word: "Put off", id: "Menunda-nunda", ex: "Never put off until tomorrow what you can accomplish today." },
+      { word: "Turn out", id: "Ternyata / berakhir menjadi", ex: "Moving to a new school turned out to be the best decision of her life." },
+      { word: "What's up?", id: "Ada apa? / Apa kabar? (WordWise)", ex: "You look worried—what's up with your results?" }
+    ],
+    u2: [
+      { word: "Hardship", id: "Kesulitan / penderitaan hidup", ex: "The early pioneers endured extreme hardship during the freezing winter." },
+      { word: "Endure", id: "Bertahan menanggung (rasa sakit/kesulitan)", ex: "Workers in the old factories had to endure long hours and unsafe conditions." },
+      { word: "Overcome", id: "Mengatasi / menaklukkan rintangan", ex: "With courage and teamwork, they managed to overcome every obstacle." },
+      { word: "Impoverished", id: "Sangat miskin / melarat", ex: "Charities worked tirelessly to bring food and shelter to impoverished families." },
+      { word: "Resilience", id: "Ketangguhan / daya tahan mental", ex: "Her resilience allowed her to rebuild her life after the devastating storm." },
+      { word: "Livelihood", id: "Mata pencaharian", ex: "When the river dried up, local fishermen lost their primary livelihood." },
+      { word: "Harsh", id: "Keras / kejam / sangat berat", ex: "Life in the northern mountains was harsh, yet the community stayed united." },
+      { word: "Scarce", id: "Langka / sangat terbatas", ex: "During the drought, clean drinking water became dangerously scarce." },
+      { word: "Persevere", id: "Bertekun / gigih bertahan", ex: "Despite repeated setbacks, the scholar persevered until she solved the mystery." },
+      { word: "In those days", id: "Pada masa itu / zaman dahulu", ex: "In those days, messages were sent by owl or horseback rather than instantaneously." },
+      { word: "Exhausted", id: "Sangat kelelahan", ex: "After marching for twelve hours, the travelers were completely exhausted." },
+      { word: "Recall", id: "Mengingat kembali / mengenang", ex: "The elder could still vividly recall the day the peace treaty was signed." }
+    ]
+  };
+
+  const quizData = {
+    u1: [
+      {
+        q: "1. Look at those dark clouds gathering over the castle! It ______ soon.",
+        options: ["will be raining", "is going to rain", "rains", "has rained"],
+        answer: 1,
+        explanation: "'Be going to' is used for predictions based on visible present evidence (the dark clouds)."
+      },
+      {
+        q: "2. My roommate ______ his wet boots by the fireplace! It drives me crazy.",
+        options: ["always leaves", "is always leaving", "will always leave", "has always left"],
+        answer: 1,
+        explanation: "Present Continuous with 'always' is used to complain about an irritating, repeated habit."
+      },
+      {
+        q: "3. By the end of this academic year, we ______ all twelve chapters of the textbook.",
+        options: ["will finish", "are finishing", "will have finished", "finish"],
+        answer: 2,
+        explanation: "Future Perfect ('will have + V3') describes an action completed before a specific future deadline."
+      },
+      {
+        q: "4. 'I forgot my quill!' — 'Don't worry, I ______ you one of mine.'",
+        options: ["am going to lend", "am lending", "will lend", "lend"],
+        answer: 2,
+        explanation: "'Will' is used for spontaneous offers and decisions made at the moment of speaking."
+      },
+      {
+        q: "5. Which phrase means 'to stop doing a bad habit or quit trying'?",
+        options: ["Take up", "Give up", "Settle down", "Turn out"],
+        answer: 1,
+        explanation: "'Give up' means to stop doing something or quit."
+      }
+    ],
+    u2: [
+      {
+        q: "1. When we arrived at the village, the storm ______ all the wooden bridges.",
+        options: ["destroyed", "was destroying", "had already destroyed", "would destroy"],
+        answer: 2,
+        explanation: "Past Perfect ('had + V3') shows an event that happened earlier than another past moment ('when we arrived')."
+      },
+      {
+        q: "2. While the students ______ in the library, a mysterious owl tapped on the window.",
+        options: ["studied", "were studying", "had studied", "use to study"],
+        answer: 1,
+        explanation: "Past Continuous ('were studying') sets the ongoing background action interrupted by a Past Simple event."
+      },
+      {
+        q: "3. Which sentence correctly describes a past state that is no longer true?",
+        options: [
+          "The old tower would be a hospital centuries ago.",
+          "The old tower used to be a hospital centuries ago.",
+          "The old tower was use to be a hospital centuries ago.",
+          "The old tower would having been a hospital."
+        ],
+        answer: 1,
+        explanation: "Only 'used to' (not 'would') can be used with stative verbs like 'be' to describe past states."
+      },
+      {
+        q: "4. Every winter night, our grandmother ______ by the fire and tell us folk stories.",
+        options: ["would sit", "used to sitting", "was sitting", "had sat"],
+        answer: 0,
+        explanation: "'Would + V1' is used to describe nostalgic, repeated past actions and routines."
+      },
+      {
+        q: "5. What does the word 'resilience' mean in Unit 2: A Hard Life?",
+        options: [
+          "Giving up easily when things get hard",
+          "The ability to recover quickly from difficulties and hardship",
+          "Moving to a wealthier city",
+          "Forgetting past events"
+        ],
+        answer: 1,
+        explanation: "'Resilience' refers to mental toughness and the capacity to recover from adversity."
+      }
+    ]
+  };
+
+  /* =========================================================
+     2. INITIALIZE VOCABULARY & QUIZZES
+  ========================================================= */
+  function renderVocab(unitKey) {
+    const grid = document.getElementById(`${unitKey}-vocab-grid`);
+    grid.innerHTML = "";
+    vocabData[unitKey].forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "flip-card";
+      card.onclick = () => {
+        card.classList.toggle("flipped");
+        updateProgress(5);
+      };
+      card.innerHTML = `
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <span style="font-size:0.75rem; color:#d4af37; letter-spacing:0.12em; margin-bottom:0.4rem;">CARD #${idx + 1}</span>
+            <div class="word-title">${item.word}</div>
+            <div class="tap-hint">✦ Click to reveal meaning ✦</div>
+          </div>
+          <div class="flip-card-back">
+            <div>
+              <strong style="color:#4a151b; font-size:1.1rem;">${item.word}</strong>
+              <p style="color:#133b2e; font-weight:700; margin:0.25rem 0;">${item.id}</p>
+            </div>
+            <p style="font-size:0.92rem; font-style:italic; border-top:1px solid rgba(138,109,47,0.4); padding-top:0.4rem;">
+              "${item.ex}"
+            </p>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  const quizState = { u1: {}, u2: {} };
+
+  function renderQuiz(unitKey) {
+    const container = document.getElementById(`${unitKey}-quiz-container`);
+    container.innerHTML = "";
+    quizState[unitKey] = {};
+    document.getElementById(`${unitKey}-score-box`).style.display = "none";
+
+    quizData[unitKey].forEach((qObj, qIdx) => {
+      const qCard = document.createElement("div");
+      qCard.className = "quiz-question-card";
+      let optionsHtml = "";
+      qObj.options.forEach((opt, optIdx) => {
+        optionsHtml += `<button class="quiz-option" id="${unitKey}-q${qIdx}-opt${optIdx}" onclick="answerQuiz('${unitKey}', ${qIdx}, ${optIdx})">${String.fromCharCode(65 + optIdx)}. ${opt}</button>`;
+      });
+      qCard.innerHTML = `
+        <p style="font-weight:700; font-size:1.12rem; color:#2b1d0e;">${qObj.q}</p>
+        <div>${optionsHtml}</div>
+        <div class="quiz-feedback" id="${unitKey}-fb-${qIdx}"></div>
+      `;
+      container.appendChild(qCard);
+    });
+  }
+
+  function answerQuiz(unitKey, qIdx, chosenIdx) {
+    if (quizState[unitKey][qIdx] !== undefined) return; // Already answered
+    const qObj = quizData[unitKey][qIdx];
+    const isCorrect = chosenIdx === qObj.answer;
+    quizState[unitKey][qIdx] = isCorrect;
+
+    // Disable all buttons for this question and highlight
+    qObj.options.forEach((_, idx) => {
+      const btn = document.getElementById(`${unitKey}-q${qIdx}-opt${idx}`);
+      btn.disabled = true;
+      if (idx === qObj.answer) btn.classList.add("correct");
+      else if (idx === chosenIdx && !isCorrect) btn.classList.add("wrong");
+    });
+
+    const fb = document.getElementById(`${unitKey}-fb-${qIdx}`);
+    fb.classList.add("show");
+    fb.style.background = isCorrect ? "#d4edda" : "#f8d7da";
+    fb.style.color = isCorrect ? "#155724" : "#721c24";
+    fb.innerHTML = `<strong>${isCorrect ? "✦ Correct! +20 House Points" : "✖ Not quite!"}</strong> — ${qObj.explanation}`;
+
+    updateProgress(8);
+
+    // Check if all 5 answered
+    if (Object.keys(quizState[unitKey]).length === quizData[unitKey].length) {
+      const correctCount = Object.values(quizState[unitKey]).filter(Boolean).length;
+      const total = quizData[unitKey].length;
+      const scoreBox = document.getElementById(`${unitKey}-score-box`);
+      const scoreText = document.getElementById(`${unitKey}-score-text`);
+      scoreText.innerHTML = `You scored <strong>${correctCount} out of ${total}</strong> (${correctCount * 20}%)!`;
+      scoreBox.style.display = "block";
+    }
+  }
+
+  function resetQuiz(unitKey) {
+    renderQuiz(unitKey);
+  }
+
+  /* =========================================================
+     3. NAVIGATION, SORTING HAT & PROGRESS LOGIC
+  ========================================================= */
+  let currentProgress = 15;
+
+  function updateProgress(amount) {
+    currentProgress = Math.min(100, currentProgress + amount);
+    document.getElementById("progress-bar").style.width = currentProgress + "%";
+  }
+
+  function openAcceptanceLetter() {
+    document.getElementById("letter-modal").classList.add("hidden");
+    updateProgress(10);
+  }
+
+  function switchView(viewId) {
+    document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(viewId).classList.add("active");
+
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    if (viewId === "home-view") document.getElementById("nav-home").classList.add("active");
+    if (viewId === "sorting-view") document.getElementById("nav-sorting").classList.add("active");
+    if (viewId === "directory-view" || viewId === "unit1-view" || viewId === "unit2-view") {
+      document.getElementById("nav-directory").classList.add("active");
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    updateProgress(5);
+  }
+
+  function openUnit(unitViewId) {
+    switchView(unitViewId);
+  }
+
+  function switchSubTab(unitPrefix, targetId) {
+    document.querySelectorAll(`.tab-pill[data-unit="${unitPrefix}"]`).forEach(tab => {
+      tab.classList.toggle("active", tab.getAttribute("data-target") === targetId);
+    });
+    const parentSection = document.getElementById(unitPrefix === "u1" ? "unit1-view" : "unit2-view");
+    parentSection.querySelectorAll(".unit-subpage").forEach(page => page.classList.remove("active"));
+    document.getElementById(targetId).classList.add("active");
+    window.scrollTo({ top: 120, behavior: "smooth" });
+    updateProgress(5);
+  }
+
+  const houseMeta = {
+    Gryffindor: { icon: "🦁", bg: "#58111a", quote: "Ah, bold and daring! Courage will guide your English mastery. Better be... GRYFFINDOR!" },
+    Slytherin:  { icon: "🐍", bg: "#133b2e", quote: "Ambition and sharp wit! You will achieve greatness in every examination. Better be... SLYTHERIN!" },
+    Ravenclaw:  { icon: "🦅", bg: "#12264f", quote: "A keen intellect and thirst for knowledge! Ready to unlock every grammar secret. Better be... RAVENCLAW!" },
+    Hufflepuff: { icon: "🦡", bg: "#6e5311", quote: "Dedicated, patient, and steadfast! True perseverance conquers all. Better be... HUFFLEPUFF!" }
+  };
+
+  function selectHouse(houseName, autoRedirect = true) {
+    const info = houseMeta[houseName];
+    const badge = document.getElementById("active-house-badge");
+    badge.textContent = `${info.icon} House ${houseName}`;
+    badge.style.background = info.bg;
+
+    document.getElementById("hat-dialogue").innerHTML = `"${info.quote}"`;
+    document.getElementById("directory-house-greeting").innerHTML =
+      `Welcome, brave scholar of <strong>${info.icon} House ${houseName}</strong>! Select a unit tome below to begin your studies.`;
+
+    updateProgress(15);
+
+    if (autoRedirect) {
+      setTimeout(() => {
+        switchView("directory-view");
+      }, 950);
+    }
+  }
+
+  function randomSortHat() {
+    const hat = document.getElementById("sorting-hat-svg");
+    hat.classList.add("hat-wobble");
+    document.getElementById("hat-dialogue").innerHTML = `"Hmm... let me look inside your mind... searching your ambitions and courage..."`;
+
+    setTimeout(() => {
+      hat.classList.remove("hat-wobble");
+      const houses = Object.keys(houseMeta);
+      const chosen = houses[Math.floor(Math.random() * houses.length)];
+      selectHouse(chosen, true);
+    }, 1200);
+  }
+
+  /* =========================================================
+     4. FLOATING CANDLELIGHT & STARRY PARTICLES CANVAS
+  ========================================================= */
+  const canvas = document.getElementById("magic-canvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  for (let i = 0; i < 65; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.2 + 0.6,
+      dy: -(Math.random() * 0.35 + 0.1),
+      dx: (Math.random() - 0.5) * 0.2,
+      alpha: Math.random() * 0.7 + 0.2
+    });
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(243, 229, 171, ${p.alpha})`;
+      ctx.fill();
+      p.y += p.dy;
+      p.x += p.dx;
+      if (p.y < 0) {
+        p.y = canvas.height;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+    requestAnimationFrame(animateParticles);
+  }
+
+  // Initialize on load
+  renderVocab("u1");
+  renderVocab("u2");
+  renderQuiz("u1");
+  renderQuiz("u2");
+  animateParticles();
+</script>
+</body>
+</html>
